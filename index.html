@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novus Test App</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        h2 { margin-top: 0; }
+        input, select, textarea, button { margin: 5px 0; padding: 8px; }
+        button { cursor: pointer; background: #0073e6; color: white; border: none; border-radius: 4px; padding: 10px 20px; }
+        button:hover { background: #005bb5; }
+        .plan-card { display: inline-block; border: 1px solid #ccc; padding: 15px; margin: 5px; border-radius: 8px; text-align: center; cursor: pointer; }
+        .plan-card:hover { border-color: #0073e6; }
+        .plan-card.selected { border-color: #0073e6; background: #e6f2ff; }
+        #search-results, #feedback-status, #download-status { margin-top: 10px; color: #555; }
+        .hidden { display: none; }
+    </style>
+    <script>
+    (function(apiKey){
+        (function(p,e,n,d,o){var v,w,x,y,z;o=p[d]=p[d]||{};o._q=o._q||[];
+        v=['initialize','identify','updateOptions','pageLoad','track', 'trackAgent'];for(w=0,x=v.length;w<x;++w)(function(m){
+        o[m]=o[m]||function(){o._q[m===v[0]?'unshift':'push']([m].concat([].slice.call(arguments,0)));};})(v[w]);
+        y=e.createElement(n);y.async=!0;y.src='https://cdn.pendo.io/agent/static/'+apiKey+'/pendo.js';
+        z=e.getElementsByTagName(n)[0];z.parentNode.insertBefore(y,z);})(window,document,'script','pendo');
+    })('414dc2b7-01a3-457c-8d18-7279d0583b93');
+    </script>
+</head>
+<body>
+    <h1>Novus Test App</h1>
+    <p>Simple test app for Novus analytics</p>
+
+    <!-- Sign Up Form -->
+    <div class="section" id="signup-section">
+        <h2>Sign Up</h2>
+        <form id="signup-form">
+            <div>
+                <label for="signup-name">Name:</label><br>
+                <input type="text" id="signup-name" name="name" required>
+            </div>
+            <div>
+                <label for="signup-email">Email:</label><br>
+                <input type="email" id="signup-email" name="email" required>
+            </div>
+            <div>
+                <label for="signup-role">Role:</label><br>
+                <select id="signup-role" name="role">
+                    <option value="developer">Developer</option>
+                    <option value="designer">Designer</option>
+                    <option value="manager">Manager</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+
+    <!-- Search -->
+    <div class="section" id="search-section">
+        <h2>Search</h2>
+        <input type="text" id="search-input" placeholder="Search..." style="width: 60%;">
+        <button id="search-btn">Search</button>
+        <div id="search-results"></div>
+    </div>
+
+    <!-- Plan Upgrade -->
+    <div class="section" id="plan-section">
+        <h2>Choose a Plan</h2>
+        <div class="plan-card" data-plan="free" data-price="0">
+            <h3>Free</h3>
+            <p>$0/mo</p>
+        </div>
+        <div class="plan-card" data-plan="pro" data-price="29">
+            <h3>Pro</h3>
+            <p>$29/mo</p>
+        </div>
+        <div class="plan-card" data-plan="enterprise" data-price="99">
+            <h3>Enterprise</h3>
+            <p>$99/mo</p>
+        </div>
+        <br>
+        <button id="upgrade-btn" disabled>Upgrade Plan</button>
+    </div>
+
+    <!-- File Download -->
+    <div class="section" id="download-section">
+        <h2>Downloads</h2>
+        <button class="download-btn" data-file="report.pdf" data-type="pdf" data-size="2.4">Download Report (PDF)</button>
+        <button class="download-btn" data-file="data.csv" data-type="csv" data-size="0.8">Download Data (CSV)</button>
+        <div id="download-status"></div>
+    </div>
+
+    <!-- Feedback Form -->
+    <div class="section" id="feedback-section">
+        <h2>Send Feedback</h2>
+        <form id="feedback-form">
+            <div>
+                <label for="feedback-type">Type:</label><br>
+                <select id="feedback-type">
+                    <option value="bug">Bug Report</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="general">General Feedback</option>
+                </select>
+            </div>
+            <div>
+                <label for="feedback-message">Message:</label><br>
+                <textarea id="feedback-message" rows="3" style="width: 80%;" required></textarea>
+            </div>
+            <div>
+                <label for="feedback-rating">Rating:</label><br>
+                <select id="feedback-rating">
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Terrible</option>
+                </select>
+            </div>
+            <button type="submit">Submit Feedback</button>
+        </form>
+        <div id="feedback-status"></div>
+    </div>
+
+    <!-- Settings -->
+    <div class="section" id="settings-section">
+        <h2>Settings</h2>
+        <div>
+            <label>
+                <input type="checkbox" id="setting-notifications" checked> Email Notifications
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" id="setting-darkmode"> Dark Mode
+            </label>
+        </div>
+        <div>
+            <label for="setting-language">Language:</label>
+            <select id="setting-language">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+            </select>
+        </div>
+        <button id="save-settings-btn">Save Settings</button>
+    </div>
+
+    <script>
+    // Initialize Pendo with visitor context
+    pendo.initialize({
+        visitor: {
+            id: 'test-visitor-001'
+        },
+        account: {
+            id: 'test-account-001'
+        }
+    });
+
+    // Current app state
+    var currentPlan = 'free';
+    var selectedPlan = null;
+
+    // --- Sign Up Form Submission ---
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        var name = document.getElementById('signup-name').value;
+        var email = document.getElementById('signup-email').value;
+        var role = document.getElementById('signup-role').value;
+
+        pendo.track('User Signed Up', {
+            user_role: role,
+            signup_source: 'main_page',
+            has_name: Boolean(name).toString()
+        });
+
+        alert('Sign up successful!');
+        this.reset();
+    });
+
+    // --- Search ---
+    document.getElementById('search-btn').addEventListener('click', function() {
+        var query = document.getElementById('search-input').value.trim();
+        if (!query) return;
+
+        pendo.track('Search Performed', {
+            query_length: query.length,
+            page: window.location.pathname
+        });
+
+        document.getElementById('search-results').textContent = 'Showing results for "' + query + '"...';
+    });
+
+    document.getElementById('search-input').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            document.getElementById('search-btn').click();
+        }
+    });
+
+    // --- Plan Selection & Upgrade ---
+    var planCards = document.querySelectorAll('.plan-card');
+    planCards.forEach(function(card) {
+        card.addEventListener('click', function() {
+            planCards.forEach(function(c) { c.classList.remove('selected'); });
+            this.classList.add('selected');
+            selectedPlan = this.getAttribute('data-plan');
+            document.getElementById('upgrade-btn').disabled = (selectedPlan === currentPlan);
+        });
+    });
+
+    document.getElementById('upgrade-btn').addEventListener('click', function() {
+        if (!selectedPlan || selectedPlan === currentPlan) return;
+
+        var selectedCard = document.querySelector('.plan-card[data-plan="' + selectedPlan + '"]');
+        var price = selectedCard ? selectedCard.getAttribute('data-price') : 'unknown';
+
+        pendo.track('Plan Upgraded', {
+            previous_plan: currentPlan,
+            new_plan: selectedPlan,
+            price: price
+        });
+
+        currentPlan = selectedPlan;
+        this.disabled = true;
+        alert('Upgraded to ' + selectedPlan + ' plan!');
+    });
+
+    // --- File Downloads ---
+    var downloadBtns = document.querySelectorAll('.download-btn');
+    downloadBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var fileName = this.getAttribute('data-file');
+            var fileType = this.getAttribute('data-type');
+            var fileSizeMb = this.getAttribute('data-size');
+
+            pendo.track('File Downloaded', {
+                file_name: fileName,
+                file_type: fileType,
+                file_size_mb: fileSizeMb,
+                download_source: 'downloads_section'
+            });
+
+            document.getElementById('download-status').textContent = 'Downloading ' + fileName + '...';
+        });
+    });
+
+    // --- Feedback Form Submission ---
+    document.getElementById('feedback-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        var feedbackType = document.getElementById('feedback-type').value;
+        var message = document.getElementById('feedback-message').value;
+        var rating = document.getElementById('feedback-rating').value;
+
+        pendo.track('Feedback Submitted', {
+            feedback_type: feedbackType,
+            rating: rating,
+            message_length: message.length,
+            current_plan: currentPlan
+        });
+
+        document.getElementById('feedback-status').textContent = 'Thank you for your feedback!';
+        this.reset();
+    });
+
+    // --- Settings Save ---
+    document.getElementById('save-settings-btn').addEventListener('click', function() {
+        var notifications = document.getElementById('setting-notifications').checked;
+        var darkMode = document.getElementById('setting-darkmode').checked;
+        var language = document.getElementById('setting-language').value;
+
+        pendo.track('Settings Updated', {
+            notifications_enabled: notifications.toString(),
+            dark_mode_enabled: darkMode.toString(),
+            language: language
+        });
+
+        alert('Settings saved!');
+    });
+    </script>
+</body>
+</html>
